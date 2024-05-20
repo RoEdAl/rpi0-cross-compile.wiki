@@ -116,7 +116,7 @@ As we see the linker uses object files with wrong CPU architecture. Consequently
 
 The solution is to use proper libraries and object files taken from *Raspberry Pi OS* and then specify path to these files using `--sysroot` option.
 
-There're many ways to do this. Here we're using files from *Docker* image. See [[Preparing SYSROOT|Preparing SYSROOT]] page for more info.
+There're many ways to do this. Here we're using files from *Docker* image. See [[Preparing SYSROOT]] page for more info.
 
 Assuming that *sysroot* is prepared in `/home/vscode/sysroot` directory:
 
@@ -146,12 +146,13 @@ hello-world.o
 
 Options `-L =/usr/lib -L =/usr/lib/gcc` specifies library search paths relative to *sysroot*.
 
-All libraries are taken from *sysroot* but so-called *startfiles* aren't :disappointed_relieved:.
+All libraries are taken from *sysroot* but *startup files* aren't :disappointed_relieved:.
 
-# Dealing with *startfiles*
+# Dealing with *startup files*
 
-There's no easy way - such as command line option - to specify custom *startfiles*.
-Due to searching procedure of *startfiles* we have to rename or move preinstalled ones to another location.
+There's no easy way - such as command line option - to specify custom startup files.
+Due to searching procedure of *startup files* we have to rename or move preinstalled ones to another location.
+See [[Startup files explained]] page for more info.
 The safest way to do this is to use [`dpkg-divert`](https://manpages.debian.org/bookworm/dpkg/dpkg-divert.1.en.html) command:
 
 ```sh
@@ -223,6 +224,6 @@ Hello, World!
 ```
 
 > [!CAUTION]
-> There are other ways to specify custom *startfiles* such as [spec files](https://gcc.gnu.org/onlinedocs/gcc-14.1.0/gcc/Spec-Files.html).
+> There are other ways to specify custom *startup files* such as [spec files](https://gcc.gnu.org/onlinedocs/gcc-14.1.0/gcc/Spec-Files.html).
 > The solution described above is a good choice when working inside *devcontainers*.
 > Be careful using `dpkg-divert` on real system.
