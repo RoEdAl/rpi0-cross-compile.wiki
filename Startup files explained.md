@@ -15,7 +15,7 @@ $ dpkg -S crtbegin.o
 libgcc-12-dev:amd64: /usr/lib/gcc/x86_64-linux-gnu/12/crtbegin.o
 
 # libc
-$ dpkg -S /crt1.o
+$ dpkg -S crt1.o
 libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/Mcrt1.o
 libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/rcrt1.o
 libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/gcrt1.o
@@ -151,7 +151,8 @@ outputs:
 
 This script accepts two optional arguments.
 
-1. The first argument is a name or path to gcc. Its default value is just `gcc`. Two special values are also accepted: `arm-linux-gnueabihf` and `arm-none-linux-gnueabihf`.
+1. The first argument is a name or path to gcc. Its default value is just `gcc`.
+   Three special values are also accepted: `arm-linux-gnueabihf`, `arm-none-linux-gnueabihf` and `armv6-unknown-linux-gnueabihf`.
 2. The second argument is a path to *sysroot*. Its default value is `~/sysroot` (if exists) or just `/` (no *sysroot*).
 
 ## Usage
@@ -340,6 +341,47 @@ This script accepts two optional arguments.
     ]
   },
   "version" : "arm-linux-gnueabihf-gcc (Debian 12.2.0-14) 12.2.0"
+}
+```
+
+</details>
+
+### Displaying search dirs of *CLang* cross-compiler
+
+<details>
+
+<summary>cmake -P cmake/gcc-search-dirs.cmake armv6-unknown-linux-gnueabihf</summary>
+
+```json
+{
+  "search_dirs" : 
+  {
+    "libraries" : 
+    [
+      "/usr/lib/llvm-19/lib/clang/19",
+      {
+        "path" : "/home/vscode/sysroot/lib",
+        "real_path" : "/home/vscode/sysroot/usr/lib"
+      },
+      "/home/vscode/sysroot/usr/lib"
+    ],
+    "programs" : "/usr/lib/llvm-19/bin",
+    "startup_files" : 
+    [
+      "/usr/lib/llvm-19/lib/clang/19",
+      {
+        "path" : "/home/vscode/sysroot/lib",
+        "real_path" : "/home/vscode/sysroot/usr/lib",
+        "startup" : [ "libgcc", "libc" ]
+      },
+      {
+        "path" : "/home/vscode/sysroot/usr/lib",
+        "startup" : [ "libgcc", "libc" ]
+      }
+    ]
+  },
+  "sysroot" : "/home/vscode/sysroot",
+  "version" : "Debian clang version 19.0.0 (++20240520105323+9f62775038b9-1~exp1~20240520225459.725)"
 }
 ```
 
