@@ -4,7 +4,7 @@ There are two types of *startup files*:
 
 | *startup file* type | Object files |
 | :-----------------: | :----------- |
-| `libgcc`‑based | `crtbegin.o`, `crtbeginS.o`, `crtbeginT.o`, `crtend.o`, `crtendS.o`
+| `libgcc`‑based | `crtbegin.o`, `crtbeginS.o`, `crtbeginT.o`, `crtend.o`, `crtendS.o` |
 | `libc`‑based | `crtn.o`, `crt1.o`, `Mcrt1.o`, `rcrt1.o`, `gcrt1.o`, `Scrt1.o`, `crti.o`, `grcrt1.o` |
 
 Usually they are located in two different folders and provided by two different packages.
@@ -23,6 +23,10 @@ libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/Scrt1.o
 libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/grcrt1.o
 libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/crt1.o
 ```
+
+> [!NOTE]
+> We will refer to all files listed here as *startup files* even though some of them contain finalization code.
+> The distinction between startup and finalization code is not important here.
 
 # GCC's resolution order of startup files
 
@@ -61,9 +65,9 @@ For *startup files* resolution order is:
 
 Other directories specified by `-L` option **aren't taken into account**.
 
-----
+## Using custom *startup files*
 
-So if you want to use your own *startup files*:
+There are many options of using custom *starup files*. You may for example:
 
 * Make backup of preinstalled *startup files* and replace them with symlinks to your ones.
 * Rename or move preinstalled *startup files* and put your ones into some directory listed in `libraries` list.
