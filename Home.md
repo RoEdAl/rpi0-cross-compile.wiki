@@ -491,9 +491,10 @@ You have idea now how to specify non-default names of *startup files* in GCC.
 ## Documentation
 
 Here we covering only one little aspect of *specs* in GCC.
-please refer to the following links for more information:
+Please refer to the following links for more information:
 
 * Two articles (so far) on Geoff Wozniak's blog:
   * [GCC Specs: an Introduction](https://wozniak.ca/blog/2024/01/02/1/index.html)
   * [GCC specs for those deeply interested](https://wozniak.ca/blog/2024/01/09/1/index.html)
 * [GCC Documentation: Specifying Subprocesses and the Switches to Pass to Them](https://gcc.gnu.org/onlinedocs/gcc-14.1.0/gcc/Spec-Files.html).
+* [[Using specs in CMake project]] page.
