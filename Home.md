@@ -223,7 +223,7 @@ $ qemu-arm-static -cpu arm1176 -L /home/vscode/sysroot ./hello-world
 Hello, World!
 ```
 
-# Going deeper - the *specs*
+# Going deeper — the *specs*
 
 Are names of *startup files* hardcoded in GCC?
 Well, no. You may specify your own filenames via so-called *specification strings* or just *spcecs*.
@@ -398,7 +398,7 @@ collect2
 
 ----
 
-As you see the syntax of the *specs* is rather complicated but one thing should be clear. All lines like `*cpp:` or `*link:` begins something
+As you see the syntax of the *specs* is rather complicated but one thing should be rather clear. All lines like `*cpp:` or `*link:` begins something.
 These are beginings of named *spec* string definitions. All lines after such directive up to the next directive or blank line are considered to be the text for the *spec* string.
 We're focusing here on two definitions only: `*startfile:` and `*endfile:`. Below are extracted definitions of these *specs*. Save them to the `specs.txt` file.
 
@@ -423,7 +423,7 @@ sed -E -i 's/([[:alpha:]]*crt[[:alnum:]_]*)(\.o|%O)(%s)/rpi-\1%O\3/g' specs.txt
 ```
 
 > [!NOTE]
-> The `%O` suffix is replaced by GCC with `.o`. E.g., `crtn%O` will be converted to `crtn.o`.
+> The `%O` suffix is replaced by GCC with `.o`. E.g. `crtn%O` will be converted to `crtn.o`.
 
 Then link `hello-world` application again using prepared *specs* file:
 
@@ -436,6 +436,7 @@ collect2: error: ld returned 1 exit status
 ```
 
 Linker complains about missing *startup files* prefixed with `rpi-`. So our modified *specs* definitely were taken into account :thumbsup:.
+
 To satisfy linker let's create some rpi-prefixed symlinks:
 
 ```sh
@@ -475,7 +476,6 @@ hello-world.o
 ```
 
 Now everything is going fine :satisfied:.
-
 You have idea now how to specify non-default names of *startup files* in GCC.
 
 > [!NOTE]
