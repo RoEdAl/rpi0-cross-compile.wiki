@@ -153,11 +153,29 @@ outputs:
 
 ## Arguments
 
-This script accepts two optional arguments.
+This script takes two optional arguments.
 
 1. The first argument is a name or path to gcc. Its default value is just `gcc`.
    Three special values are also accepted: `arm-linux-gnueabihf`, `arm-none-linux-gnueabihf` and `armv6-unknown-linux-gnueabihf`.
 2. The second argument is a path to *sysroot*. Its default value is `~/sysroot` (if exists) or just `/` (no *sysroot*).
+
+## Invoking script via (go-)task
+
+If you have [(go-)task](https://taskfile.dev/) installed you may run `gcc-search-dirs.cmake` script in a more convenient way.
+
+```sh
+# arm-linux-gnueabihf
+task arm-linux-gnueabihf:gcc-search-dirs
+
+# arm-none-linux-gnueabihf
+task arm-none-linux-gnueabihf:gcc-search-dirs
+
+# arm-none-linux-gnueabihf - no sysroot
+task arm-none-linux-gnueabihf:gcc-search-dirs -- /
+```
+
+> [!NOTE]
+> (go-)task is installed on *devcontainer* by default.
 
 ## Usage
 
