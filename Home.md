@@ -475,8 +475,18 @@ hello-world.o
 ```
 
 Now everything is going fine :satisfied:.
-This is just demo of course.
-But hopefuly you have idea now how to specify non-default names of *startup files* in GCC.
+
+You have idea now how to specify non-default names of *startup files* in GCC.
+
+> [!NOTE]
+> With *specs* it is possible to use *startup files* from custom directory.
+> Just instead of `%s` suffix specify full path to *startup file*.
+> Consider also using `getenv` function and specify custom directory
+> via environment variable:
+>
+> ```txt
+> %:getenv(RPIDIR /objects/)crtn%O
+> ```
 
 ## Documentation
 
