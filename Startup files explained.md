@@ -28,6 +28,15 @@ libc6-dev:amd64: /usr/lib/x86_64-linux-gnu/crt1.o
 > We will refer to all files listed here as *startup files* even though some of them contain finalization code.
 > The distinction between startup and finalization code is not important here.
 
+> [!TIP]
+> You may invoke `gcc` with `-print-file-name=fname` option to obtain full path to *startup file*.
+> For example:
+>
+> ```sh
+> $ arm-linux-gnueabihf-gcc -print-file-name=crtbegin.o
+> /usr/lib/gcc-cross/arm-linux-gnueabihf/12/crtbegin.o
+> ```
+
 # GCC's resolution order of startup files
 
 ## GCC's default search directories
@@ -64,30 +73,6 @@ For *startup files* resolution order is:
     `libc`‑based startup files usually are located at directory pointed by first or second item on this list.
 
 Other directories specified by `-L` option **aren't taken into account**.
-
-## Using custom *startup files*
-
-There are many options of using custom *starup files*. You may for example:
-
-* Make backup of preinstalled *startup files* and replace them with symlinks to your ones.
-* Rename or move preinstalled *startup files* and put your ones into some directory listed in `libraries` list.
-
-> [!TIP]
-> On Debian‑like systems files installed by package manager should be renamed or moved using
-> [`dpkg-divert`](https://manpages.debian.org/bookworm/dpkg/dpkg-divert.1.en.html) utility.
-
-> [!TIP]
-> You may invoke `gcc` with `-print-file-name=fname` option to obtain full path to *startup file*.
-> For example:
->
-> ```sh
-> $ arm-linux-gnueabihf-gcc -print-file-name=crtbegin.o
-> /usr/lib/gcc-cross/arm-linux-gnueabihf/12/crtbegin.o
-> ```
-
-> [!TIP]
-> The recommended practice is to modify *startup files* inside Docker container.
-> Consider using [devcontainers](https://containers.dev/) as your *development environment*.
 
 # The `gcc-search-dirs.cmake` script
 

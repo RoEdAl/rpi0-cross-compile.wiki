@@ -228,7 +228,7 @@ Hello, World!
 Are names of *startup files* hardcoded in GCC?
 Well, no. You may specify your own filenames via so-called *specification strings* or just *spcecs*.
 
-In general *specs* are the set of rules specyfying which arguments should be passed to subprocesses (compiler, linker etc.) invoked by GCC.
+In general *specs* is a set of rules specyfying arguments for subprocesses (compiler, linker etc.) invoked by GCC.
 Without going into details let's display default *specs* by invoking GCC with `-dumpspecs` option:
 
 <details>
@@ -398,9 +398,10 @@ collect2
 
 ----
 
-As you see the syntax of the *specs* is rather complicated but one thing should be rather clear. All lines like `*cpp:` or `*link:` begins something.
+The syntax of the *specs* is rather complicated but one thing should be rather clear. All lines like `*cpp:` or `*link:` begins something.
 These are beginings of named *spec* string definitions. All lines after such directive up to the next directive or blank line are considered to be the text for the *spec* string.
-We're focusing here on two definitions only: `*startfile:` and `*endfile:`. Below are extracted definitions of these *specs*. Save them to the `specs.txt` file.
+We're focusing here on two definitions only: `*startfile:` and `*endfile:`.
+Below are extracted definitions of these *specs*. Save them to the `specs.txt` file.
 
 ```txt
 *startfile:
@@ -413,8 +414,11 @@ We're focusing here on two definitions only: `*startfile:` and `*endfile:`. Belo
 
 You can easly spot names of *startup files* in these definitions: `crtbegin.o%s`, `crti.o%s`, `crtend.o%s`, `crtn.o%s` etc.
 The `%s` suffix is just indicator to GCC to expand preceding filename to a full path.
-And yes. You may replace these filenames with yours and pass modified *specs* to GCC.
-Use `-specs` command line option to pass *specs* to the linker. This option may be specified multiple times.
+You may replace these filenames with yours and pass modified *specs* to GCC
+using `-specs=<specs-file>` command line option.
+
+> [!NOTE]
+> `--specs` command line option may be used multiple times.
 
 So let's modify our `specs.txt` file a bit. Prefix `rpi-` to all names of *startup files*:
 
@@ -479,9 +483,9 @@ Now everything is going fine :satisfied:.
 You have idea now how to specify non-default names of *startup files* in GCC.
 
 > [!NOTE]
-> With *specs* it is possible to use *startup files* from custom directory.
+> With *specs* it is possible to use *startup files* from custom directory also.
 > Just instead of `%s` suffix specify full path to *startup file*.
-> Consider also using `getenv` function and specify custom directory
+> In such case consider using `getenv` function and specify custom directory
 > via environment variable:
 >
 > ```txt
